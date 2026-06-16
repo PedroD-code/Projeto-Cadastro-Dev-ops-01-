@@ -2,14 +2,16 @@ const conexao = require("../config/database")
 
 async function cadastrar(nome, idade, email) {
 
-    const db = await conexao
+    const db = await conexao;
 
-    const usuario = await db.query(
+    const [resultado] = await db.query(
         "INSERT INTO usuarios(nome, idade, email) VALUES (?,?,?)",
         [nome, idade, email]
-    ) 
+    );
 
-    return usuario
+    console.log(resultado);
+
+    return resultado;
 }
 
 async function listar() {

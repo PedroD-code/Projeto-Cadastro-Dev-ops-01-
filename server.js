@@ -1,4 +1,5 @@
 //objetivo: criar API de usuarios
+require("dotenv").config();
 
 const express = require("express")
 const routes = require("./routes/UsuarioRoutes")

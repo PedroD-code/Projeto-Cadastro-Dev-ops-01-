@@ -1,10 +1,16 @@
 const mysql = require("mysql2/promise")
 
+
+
 const conexao = mysql.createPool({
-    host: "localhost",
-    user: "root",
+    host: process.env.DB_HOST,
+    user: process.env.DB_USER,
     password: "",
-    database: "lista"
+    database: process.env.DB_NAME
 })
 
-module.exports = conexao
+console.log("HOST:", process.env.DB_HOST);
+console.log("USER:", process.env.DB_USER);
+console.log("DB:", process.env.DB_NAME);
+
+module.exports = conexao;
